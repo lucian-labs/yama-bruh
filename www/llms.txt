@@ -1,0 +1,20 @@
+# YAMA-BRUH
+
+> Play a Yamaha PSS-470 in the browser: a 2-op FM synth with 99 voices, rhythm patterns, a keyboard, MIDI, and deterministic ringtones from any ID.
+
+WebAssembly 2-op FM synth ringtone generator. It generates deterministic 3-5 tone ringtones from unique IDs using a seeded PRNG and FM synthesis: 99 presets inspired by 90s Yamaha keyboards, plus a full per-operator OPLL engine matching the YM2413 chip. The notification engine is a drop-in ringtone player for any site: pure JS, no WASM, no dependencies.
+
+## Pages
+- [Synth](https://yama-bruh.lucianlabs.ca/): the keyboard, voices, rhythm patterns and MIDI
+- [Ringtones](https://yama-bruh.lucianlabs.ca/ringtones.html): deterministic ringtones from any ID, nine moods, 99 voices, and an embed snippet for your own site
+- [Sound Designer](https://yama-bruh.lucianlabs.ca/sfx.html): pick a preset, set a note and duration, copy the call
+- [SIMPLYM](https://yama-bruh.lucianlabs.ca/simplym.html): a freeform FM designer with layers, operators and envelopes, no chip constraints
+- [YMWAVE](https://yama-bruh.lucianlabs.ca/ymwave.html): one YM2413 user tone in four synchronised views
+
+## For developers
+- [spec.json](https://yama-bruh.lucianlabs.ca/spec.json): machine-readable manifest of all banks, patches, modes, scales, waveforms, and patch format
+- Notification engine script: https://cdn.lucianlabs.ca/scripts/yamabruh-notify.js
+- [Source](https://github.com/lucian-labs/yama-bruh)
+
+## Links
+- [Lucian Labs](https://lucianlabs.ca)

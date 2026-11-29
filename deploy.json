@@ -23,7 +23,10 @@
     "yamabruh-notify.js",
     "yamabruh-sfx.js",
     "yamabruh-bank-b.js",
-    "yama_bruh.wasm"
+    "yama_bruh.wasm",
+    "robots.txt",
+    "sitemap.xml",
+    "llms.txt"
   ],
   "headers": {
     "*.wasm": "application/wasm",
