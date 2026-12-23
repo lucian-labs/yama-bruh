@@ -12,14 +12,15 @@
 .plate-header .yb-nav { flex-basis: 100%; order: 3; }
 .yb-nav a {
   display: inline-flex; align-items: center; min-height: 28px;
-  padding: 6px 8px; border-radius: 1px;
+  padding: 6px 8px; border-radius: 0;
   font-family: 'Courier New', Courier, monospace; font-size: 9px; font-weight: bold;
   letter-spacing: 2px; text-transform: uppercase;
   color: #558877; text-decoration: none;
   transition: color 0.15s, background 0.15s;
 }
 .yb-nav a:hover { color: #22ccaa; background: rgba(34, 204, 170, 0.08); }
-.yb-nav a[aria-current="page"] { color: #77ffdd; background: rgba(34, 204, 170, 0.2); }
+/* UltraKit: a lit control is a block — the panel's teal, the kit's ground as ink */
+.yb-nav a[aria-current="page"] { color: #0C0C0D; background: #22ccaa; }
 .yb-nav a:focus-visible { outline: 2px solid #22ccaa; outline-offset: 2px; }
 
 /* the editors have no plate: the nav sits above their title with the mark */
@@ -33,16 +34,18 @@
 
 .yb-footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 6px 14px; margin: 24px 14px 0; padding: 12px 0 0;
-  border-top: 1px solid #2a2a2a;
+  gap: 6px 14px; margin: 24px 14px 0; padding: 4px 12px;
+  min-height: 26px;
+  /* UltraKit: a foot is told from the body by its fill, never an edge */
+  border-top: 0; background: #0C0C0D;
 }
 .yb-footer.standalone { margin: 32px 0 0; }
 .yb-footer .footer-link {
   font-family: 'Courier New', Courier, monospace; font-size: 9px; font-weight: bold;
   letter-spacing: 1.5px; text-transform: uppercase;
-  color: #558877; text-decoration: none; transition: color 0.15s;
+  color: #7A7C80; text-decoration: none; transition: color 0.15s;
 }
-.yb-footer .footer-link:hover { color: #22ccaa; }
+.yb-footer .footer-link:hover { color: #F2F2F2; }
 .yb-footer .footer-link:focus-visible { outline: 2px solid #22ccaa; outline-offset: 2px; }
 
 /* a thumb hits a 44-unit target, even when the print is small */

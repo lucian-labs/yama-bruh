@@ -1496,7 +1496,7 @@
   drumToggle.addEventListener('click', () => {
     const open = drumBody.classList.toggle('open');
     drumToggle.classList.toggle('open', open);
-    drumToggle.innerHTML = 'DRUM KEYS ' + (open ? '&#9650;' : '&#9660;');
+    drumToggle.setAttribute('aria-expanded', open);
     if (open) updateDrumEditor();
   });
 
@@ -1669,7 +1669,7 @@
   tweakToggle.addEventListener('click', () => {
     const open = tweakBody.classList.toggle('open');
     tweakToggle.classList.toggle('open', open);
-    tweakToggle.innerHTML = 'EDITOR ' + (open ? '&#9650;' : '&#9660;');
+    tweakToggle.setAttribute('aria-expanded', open);
     if (open) {
       loadTweakFromPreset();
       loadSequenceEditor();
@@ -2119,7 +2119,7 @@
   fxRackToggle.addEventListener('click', () => {
     const open = fxRackBody.classList.toggle('open');
     fxRackToggle.classList.toggle('open', open);
-    fxRackToggle.innerHTML = 'EFFECTS ' + (open ? '&#9650;' : '&#9660;');
+    fxRackToggle.setAttribute('aria-expanded', open);
   });
 
   // ── Key Sequence Toggle ─────────────────────────────────────────────
@@ -2128,7 +2128,7 @@
   seqToggle.addEventListener('click', () => {
     const open = seqBody.classList.toggle('open');
     seqToggle.classList.toggle('open', open);
-    seqToggle.innerHTML = 'KEY SEQUENCE ' + (open ? '&#9650;' : '&#9660;');
+    seqToggle.setAttribute('aria-expanded', open);
   });
 
   // Choke same notes toggle
@@ -2162,7 +2162,7 @@
   midiChToggle.addEventListener('click', () => {
     const open = midiChBody.classList.toggle('open');
     midiChToggle.classList.toggle('open', open);
-    midiChToggle.innerHTML = 'MIDI CHANNELS ' + (open ? '&#9650;' : '&#9660;');
+    midiChToggle.setAttribute('aria-expanded', open);
   });
 
   // ── Visual Config UI ──────────────────────────────────────────────
@@ -2175,7 +2175,7 @@
   visualToggle.addEventListener('click', () => {
     const open = visualBody.classList.toggle('open');
     visualToggle.classList.toggle('open', open);
-    visualToggle.innerHTML = 'VISUAL CONFIG ' + (open ? '&#9650;' : '&#9660;');
+    visualToggle.setAttribute('aria-expanded', open);
   });
 
   const visIds = ['vis-dust','vis-wear','vis-patina','vis-light','vis-grain','vis-scratches'];

@@ -12,6 +12,8 @@
     "style.css",
     "chrome.css",
     "hardware.css",
+    "ultrakit.css",
+    "kit.css",
     "favicon.svg",
     "spec.json",
     "app.js",

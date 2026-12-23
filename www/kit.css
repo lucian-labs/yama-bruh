@@ -1,0 +1,287 @@
+/* kit.css — the PortaSound in an ULTRA rack.
+
+   The instrument keeps its hardware: moulded caps, the red LED, the ivory
+   keys, teal Courier print on charcoal. Everything the software draws around
+   it follows UltraKit (lucianlabs.ca/branding/ultrakit.md): square, no
+   borders, state is a fill, a lit control is a block, and what appears
+   dithers in. Teal is this instrument's lit colour; silver is the rack's.
+
+   Loaded after style.css and chrome.css. Tokens come from ultrakit.css, the
+   kit's generated file, vendored unchanged. Remove this one link and the page
+   is look F again. */
+
+@font-face {
+  font-family: 'Micro 5';
+  src: url('https://ds.lucianlabs.ca/fonts/Micro5-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Finlandica';
+  src: url('https://ds.lucianlabs.ca/fonts/Finlandica.ttf') format('truetype');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --yb-hover: 0.16s;                                  /* the kit eases toward lit at 14 / s */
+  --yb-dither: calc(var(--uk-dither-step) * var(--uk-dither-levels));
+  --yb-spring: cubic-bezier(0.3, 1.6, 0.5, 1);        /* the pop coming back */
+}
+
+/* ── the instrument: square plates ─────────────────────────────────────── */
+/* caps, keys, vents and step lamps keep their moulding; plates lose the round */
+.voice-bank-panel, .voice-bank-panel::before, .seg-housing, .rhythm-section,
+.rhythm-display, .keyboard-section, .id-section, .id-field, pre.code-snippet,
+.cta-section, .cta-code, .cta-badge, .preset-name-input, .vb-entry, .selector-grid, #app pre,
+.voice-bank-grid::-webkit-scrollbar-thumb { border-radius: 0; }
+
+/* ── the instrument: what lights is a block ────────────────────────────── */
+.vb-entry { transition: background var(--yb-hover) ease-out, color var(--yb-hover) ease-out; }
+.vb-entry.active { background: var(--accent); color: var(--uk-ground); }
+.vb-entry.active .vb-num { color: var(--uk-ground); }
+
+.bank-btn {
+  border: 0; border-radius: 0;
+  background: var(--uk-surface); color: var(--uk-muted);
+  transition: background var(--yb-hover) ease-out, color var(--yb-hover) ease-out;
+}
+.bank-btn:hover { background: var(--uk-primary-dim); color: var(--uk-text); }
+.bank-btn.active { border: 0; background: var(--accent); color: var(--uk-ground); }
+
+.preset-name-input {
+  border: 0;
+  background: rgba(var(--uk-ground-rgb), 0.7);
+  transition: background var(--yb-hover) ease-out;
+}
+.preset-name-input:focus { background: var(--uk-surface); }
+
+.midi-btn, .midi-select {
+  border: 0; border-radius: 0; box-shadow: none;
+  background: var(--uk-surface);
+  transition: background var(--yb-hover) ease-out, color var(--yb-hover) ease-out;
+}
+.midi-btn:hover { background: var(--uk-primary-dim); }
+.midi-btn.active { background: var(--accent); color: var(--uk-ground); }
+
+/* what the panel lights up is pixels; what is printed on it stays Courier */
+.display-status, .rhythm-display {
+  font-family: var(--uk-font-brand);
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+.display-status { font-size: 20px; line-height: 14px; }
+.rhythm-display { font-size: 20px; line-height: 16px; text-transform: uppercase; }
+
+/* ── the rack ──────────────────────────────────────────────────────────── */
+.config-col {
+  margin: 2rem 22px 0 8px;
+  padding: 0;
+  background: var(--uk-ground);
+  animation: yb-dither-in var(--yb-dither) steps(1, end) both;
+  -webkit-mask-size: 8px 8px; mask-size: 8px 8px;
+}
+
+/* the bar */
+.config-col-header {
+  margin: 0;
+  height: var(--uk-bar-h);
+  background: var(--uk-surface);
+  justify-content: flex-end;
+}
+.midi-learn-global {
+  height: 100%;
+  padding: 0 12px;
+  border: 0; border-radius: 0;
+  background: transparent;
+  color: var(--uk-muted);
+  font-family: var(--uk-font-body);
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+  transition: background var(--yb-hover) ease-out, color var(--yb-hover) ease-out, transform 0.18s var(--yb-spring);
+}
+.midi-learn-global:hover { background: var(--uk-primary); color: var(--uk-ground); }
+.midi-learn-global:active { transform: scale(0.92); transition-duration: 0.04s; }
+.midi-learn-global.active { background: var(--uk-primary); color: var(--uk-ground); animation: none; }
+/* armed: the next thing you touch is taken */
+#midi-learn-global.active { background: var(--uk-armed); color: var(--uk-ground); }
+.learn-target { outline-color: var(--uk-armed) !important; }
+
+/* a section: its title is the door, lit while it is open */
+.config-col .tweak-section { margin: 2px 0 0; }
+.config-col .tweak-toggle {
+  display: block;
+  height: 38px;
+  padding: 0 var(--uk-margin);
+  border: 0; border-radius: 0;
+  background: var(--uk-surface);
+  color: var(--uk-primary);
+  font-family: var(--uk-font-brand), 'Courier New', monospace;
+  font-size: 24px; font-weight: 400; letter-spacing: 1.5px; line-height: 38px;
+  transition: background var(--yb-hover) ease-out, color var(--yb-hover) ease-out;
+}
+/* the door's lamp: a cell, dim when shut, cut out of the lit block when open */
+.config-col .tweak-toggle::after {
+  content: '';
+  float: right;
+  width: 8px; height: 8px; margin-top: 15px;
+  background: var(--uk-primary-dim);
+  transition: background var(--yb-hover) ease-out;
+}
+.config-col .tweak-toggle:hover::after { background: var(--uk-muted); }
+.config-col .tweak-toggle.open::after { background: var(--uk-ground); }
+.config-col .tweak-toggle:hover { background: var(--uk-primary-dim); color: var(--uk-text); }
+.config-col .tweak-toggle.open {
+  border: 0; border-radius: 0;
+  background: var(--uk-primary); color: var(--uk-ground);
+}
+.config-col .tweak-body {
+  padding: var(--uk-margin);
+  border: 0; border-radius: 0;
+  background: transparent;
+  -webkit-mask-size: 8px 8px; mask-size: 8px 8px;
+}
+.config-col .tweak-body.open { animation: yb-dither-in var(--yb-dither) steps(1, end); }
+
+/* words in the rack */
+.config-col .editor-subtitle {
+  margin-bottom: 10px; padding-bottom: 0;
+  border-bottom: 0;
+  color: var(--uk-primary);
+  font-family: var(--uk-font-body);
+  font-size: 12px; font-weight: 700; letter-spacing: 2px;
+}
+.config-col .midi-subtitle { margin-top: 18px; }
+.config-col .tweak-param label,
+.config-col .fx-knob-group label,
+.config-col .fx-module-label {
+  color: var(--uk-muted);
+  font-family: var(--uk-font-body);
+  font-size: 10px; font-weight: 600; letter-spacing: 1.2px;
+}
+.config-col .fx-module-label { color: var(--uk-primary); font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+.config-col .fx-module { margin-bottom: 14px; }
+.config-col .fx-knobs { align-items: flex-start; }
+.config-col .fx-knob-group .fx-select { margin-top: 1px; }
+.config-col .seq-note { color: var(--uk-muted); font-family: var(--uk-font-body); font-size: 11px; }
+/* a value is the instrument speaking: it stays teal Courier */
+.config-col .tw-val { color: var(--accent); }
+
+/* faders: a silver block on a dim rail */
+.config-col input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  height: 4px; border-radius: 0;
+  background: var(--uk-primary-dim);
+  margin: 7px 0;                 /* the block is taller than its rail */
+  outline-offset: 6px;
+}
+.config-col input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px; height: 16px;
+  border: 0; border-radius: 0;
+  background: var(--uk-primary);
+  transition: background var(--yb-hover) ease-out;
+}
+.config-col input[type="range"]::-moz-range-thumb {
+  width: 8px; height: 16px;
+  border: 0; border-radius: 0;
+  background: var(--uk-primary);
+}
+.config-col input[type="range"]:hover::-webkit-slider-thumb { background: var(--uk-primary-top); }
+.config-col input[type="range"]:hover::-moz-range-thumb { background: var(--uk-primary-top); }
+.config-col input[type="range"]:disabled { opacity: 0.4; }
+.config-col .tweak-param input[type="range"].learn-waiting { outline-color: var(--uk-armed); }
+
+/* fields sit in the surface */
+.config-col .fx-select,
+.config-col .seq-grid input[type="text"],
+.config-col .seq-grid textarea, .config-col .seq-textarea,
+.config-col .drum-tweak-grid select,
+.config-col .drum-tweak-grid input[type="text"] {
+  border: 0; border-radius: 0;
+  background: var(--uk-surface);
+  transition: background var(--yb-hover) ease-out;
+}
+.config-col .fx-select:focus,
+.config-col .seq-grid input[type="text"]:focus,
+.config-col .seq-textarea:focus,
+.config-col .drum-tweak-grid select:focus,
+.config-col .drum-tweak-grid input[type="text"]:focus { background: #202023; }
+
+/* buttons: flat blocks that pop */
+.config-col .tweak-reset, .config-col .tweak-learn,
+.config-col .tod-mode-btn, .config-col .ch-set-btn, .config-col .seq-hint-btn {
+  border: 0; border-radius: 0;
+  background: var(--uk-surface);
+  box-shadow: none; text-shadow: none;
+  color: var(--uk-primary);
+  font-family: var(--uk-font-body);
+  font-weight: 600; letter-spacing: 1.5px;
+  transition: background var(--yb-hover) ease-out, color var(--yb-hover) ease-out, transform 0.18s var(--yb-spring);
+}
+.config-col .tweak-reset, .config-col .tweak-learn { font-size: 11px; }
+.config-col .tod-mode-btn, .config-col .ch-set-btn { font-size: 9px; }
+.config-col .tweak-reset:hover, .config-col .tod-mode-btn:hover,
+.config-col .ch-set-btn:hover, .config-col .seq-hint-btn:hover {
+  background: var(--uk-primary); color: var(--uk-ground);
+}
+.config-col .tweak-reset.active, .config-col .tweak-reset[aria-pressed="true"] {
+  background: var(--uk-primary); color: var(--uk-ground); box-shadow: none;
+}
+.config-col .tweak-reset:active, .config-col .tweak-learn:active,
+.config-col .tod-mode-btn:active, .config-col .ch-set-btn:active, .config-col .seq-hint-btn:active {
+  transform: scale(0.92); box-shadow: none; transition-duration: 0.04s;
+}
+.config-col .tod-mode-btn.manual { color: var(--uk-armed); }
+.config-col .tod-mode-btn.manual:hover { background: var(--uk-armed); color: var(--uk-ground); }
+.config-col .tweak-learn:hover { background: var(--uk-surface); color: var(--uk-armed); }
+.config-col .tweak-learn.active { background: var(--uk-armed); color: var(--uk-ground); animation: none; }
+
+/* cells: told apart by fill */
+.config-col .ch-slot { border: 0; border-radius: 0; background: var(--uk-surface); box-shadow: none; }
+.config-col .ch-slot .ch-num { color: var(--uk-muted); font-family: var(--uk-font-body); font-size: 10px; font-weight: 600; }
+.config-col .ch-slot .ch-set-btn { background: var(--uk-ground); }
+.config-col .ch-slot .ch-set-btn:hover { background: var(--uk-primary); color: var(--uk-ground); }
+.config-col .ch-slot.drum-ch { background: var(--uk-surface); }
+.config-col .ch-slot.drum-ch .ch-set-btn { color: #ddaa33; }
+.config-col .ch-slot.drum-ch .ch-set-btn:hover { background: #ddaa33; color: var(--uk-ground); }
+.config-col .ch-slot.active-ch { background: var(--uk-primary-dim); box-shadow: none; }
+.config-col .ch-slot.active-ch .ch-num { color: var(--uk-text); }
+
+.config-col .drum-pad {
+  border: 0; border-radius: 0;
+  background: var(--uk-surface);
+  transition: background var(--yb-hover) ease-out, transform 0.18s var(--yb-spring);
+}
+.config-col .drum-pad:hover { background: var(--uk-primary-dim); }
+.config-col .drum-pad.active { background: var(--uk-primary); box-shadow: none; }
+.config-col .drum-pad.active .drum-pad-key,
+.config-col .drum-pad.active .drum-pad-name,
+.config-col .drum-pad.active .drum-pad-meta { color: var(--uk-ground); }
+.config-col .drum-pad.playing { transform: scale(0.95); background: var(--accent); box-shadow: none; transition-duration: 0.04s; }
+.config-col .drum-pad.playing .drum-pad-key,
+.config-col .drum-pad.playing .drum-pad-name,
+.config-col .drum-pad.playing .drum-pad-meta { color: var(--uk-ground); }
+
+/* ── the arrival ───────────────────────────────────────────────────────── */
+/* a 4x4 Bayer threshold on --uk-dither-cell cells: twelve levels, one step each */
+@keyframes yb-dither-in {
+  0.0% { -webkit-mask-image: linear-gradient(transparent, transparent); mask-image: linear-gradient(transparent, transparent); animation-timing-function: steps(1, end); }
+  8.333% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  16.667% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM4 0h2v2h-2zM4 4h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM4 0h2v2h-2zM4 4h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  25.0% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM4 0h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM4 0h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  33.333% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM4 0h2v2h-2zM2 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM4 0h2v2h-2zM2 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  41.667% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM4 0h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM4 0h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  50.0% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM4 0h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2zM2 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM4 0h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2zM2 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  58.333% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 0h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2zM2 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 0h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2zM2 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  66.667% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 0h2v2h-2zM6 0h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2zM6 4h2v2h-2zM2 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 0h2v2h-2zM6 0h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM4 4h2v2h-2zM6 4h2v2h-2zM2 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  75.0% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 0h2v2h-2zM6 0h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM2 4h2v2h-2zM4 4h2v2h-2zM6 4h2v2h-2zM2 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 0h2v2h-2zM6 0h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM2 4h2v2h-2zM4 4h2v2h-2zM6 4h2v2h-2zM2 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  83.333% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 0h2v2h-2zM6 0h2v2h-2zM0 2h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM2 4h2v2h-2zM4 4h2v2h-2zM6 4h2v2h-2zM2 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 0h2v2h-2zM6 0h2v2h-2zM0 2h2v2h-2zM2 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM2 4h2v2h-2zM4 4h2v2h-2zM6 4h2v2h-2zM2 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  91.667% { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 0h2v2h-2zM6 0h2v2h-2zM0 2h2v2h-2zM2 2h2v2h-2zM4 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM2 4h2v2h-2zM4 4h2v2h-2zM6 4h2v2h-2zM2 6h2v2h-2zM4 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 0h2v2h-2zM6 0h2v2h-2zM0 2h2v2h-2zM2 2h2v2h-2zM4 2h2v2h-2zM6 2h2v2h-2zM0 4h2v2h-2zM2 4h2v2h-2zM4 4h2v2h-2zM6 4h2v2h-2zM2 6h2v2h-2zM4 6h2v2h-2zM6 6h2v2h-2z'/%3E%3C/svg%3E"); animation-timing-function: steps(1, end); }
+  100% { -webkit-mask-image: none; mask-image: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .config-col, .config-col .tweak-body.open { animation: none; }
+  .config-col *, .bank-btn, .vb-entry, .midi-btn { transition: none !important; }
+  .config-col .drum-pad.playing,
+  .config-col .tweak-reset:active, .midi-learn-global:active { transform: none; }
+}
